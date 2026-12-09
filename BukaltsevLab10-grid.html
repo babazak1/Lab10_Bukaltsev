@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Букальцев Назарій, група 305-ТН">
+    <title>Лабораторна робота №10 — Grid Layout</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            background-color: #E5E7EB;
+            font-family: Arial, sans-serif;
+        }
+        .wrapper {
+            display: grid;
+            gap: 3px;
+            width: 100%;
+            height: 100vh;
+            padding: 3px;
+            grid-template-columns: 1fr;
+            grid-template-rows: 12fr 15fr 15fr 16fr 15fr 15fr 12fr;
+            grid-template-areas:
+                "header"
+                "b1"
+                "b2"
+                "b3"
+                "b4"
+                "b5"
+                "footer";
+        }
+        .block {
+            border: 1px solid #FFFFFF;
+            color: #FFFFFF;
+            font-weight: bold;
+            padding: 12px;
+        }
+        .header-block { grid-area: header; background-color: #8C9B3E; }
+        .left-top     { grid-area: b1;     background-color: #E85D4A; }
+        .left-bottom  { grid-area: b2;     background-color: #38B6FF; }
+        .right-top    { grid-area: b3;     background-color: #F58220; }
+        .mid-bottom   { grid-area: b4;     background-color: #9B7EDE; }
+        .right-bottom { grid-area: b5;     background-color: #F4C430; }
+        .footer-block { grid-area: footer; background-color: #1CA9C9; }
+
+        @media (min-width: 500px) {
+            .wrapper {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 13fr 22fr 30fr 22fr 13fr;
+                grid-template-areas:
+                    "header header"
+                    "b1     b2"
+                    "b3     b3"
+                    "b4     b5"
+                    "footer footer";
+            }
+        }
+
+        @media (min-width: 750px) {
+            .wrapper {
+                grid-template-columns: 34fr 33fr 33fr;
+                grid-template-rows: 14fr 30fr 7fr 35fr 14fr;
+                grid-template-areas:
+                    "header header header"
+                    "b1     b3     b3"
+                    "b2     b3     b3"
+                    "b2     b4     b5"
+                    "footer footer footer";
+            }
+        }
+
+        @media (min-width: 950px) {
+            .wrapper {
+                grid-template-columns: 32fr 34fr 34fr;
+                grid-template-rows: 15fr 29fr 7fr 34fr 15fr;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .wrapper {
+                grid-template-columns: 30fr 35fr 35fr;
+                grid-template-rows: 16fr 28fr 7fr 33fr 16fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <header class="block header-block">Header (Grid)</header>
+        <section class="block left-top">Block 1</section>
+        <section class="block left-bottom">Block 2</section>
+        <section class="block right-top">Block 3</section>
+        <section class="block mid-bottom">Block 4</section>
+        <section class="block right-bottom">Block 5</section>
+        <footer class="block footer-block">Footer</footer>
+    </div>
+</body>
+</html>

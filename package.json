@@ -1,0 +1,12 @@
+{
+  "name": "lab10-adaptive-layout-server",
+  "version": "1.0.0",
+  "description": "Клієнт-серверний вебдодаток для лабораторної роботи №10 (Node.js + Express.js)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  }
+}
